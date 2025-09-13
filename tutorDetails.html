@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beetor - Tutor Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F5F5F5;
+      font-size: 0.8rem; /* smaller base font */
+    }
+    main {
+      max-width: 800px; /* narrower main */
+    }
+    .tutor-section {
+      padding: 1.5rem; /* smaller padding */
+    }
+    .tutor-section img {
+      max-width: 160px; /* smaller tutor image */
+    }
+    .tutor-section h2 {
+      font-size: 1rem; /* smaller tutor name */
+    }
+    .tutor-section p {
+      font-size: 0.75rem; /* smaller info text */
+    }
+    .tutor-section h3 {
+      font-size: 0.9rem; /* smaller section headings */
+    }
+    .tutor-section .review p {
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white py-3 px-4 md:px-8 flex justify-between items-center shadow-md text-sm">
+    <a href="index-logged.html" class="text-xl font-bold text-gray-800 flex items-center space-x-2">
+      <img src="https://placehold.co/32x32/FFD700/000000?text=B" alt="Beetor Logo" class="rounded-full">
+      <span>BeeTor</span>
+    </a>
+    <nav class="hidden md:flex space-x-6 text-sm">
+      <a href="mainPage.html" class="text-gray-600 hover:text-yellow-600 transition-colors">Home</a>
+      <a href="aboutLogged.html" class="text-gray-600 hover:text-yellow-600 transition-colors">About</a>
+      <a href="#" class="text-gray-600 hover:text-yellow-600 transition-colors">Profile</a>
+    </nav>
+    <div class="flex items-center space-x-1">
+      <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+      </svg>
+      <span class="font-medium text-gray-800">Hey, <span id="username">User</span></span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container mx-auto px-3 py-4 space-y-4 text-xs">
+
+    <!-- Back Button -->
+    <section>
+      <button 
+        onclick="window.history.back()" 
+        class="flex items-center space-x-2 bg-yellow-500 text-white font-semibold py-1.5 px-4 rounded-full shadow-md hover:bg-yellow-600 transition duration-300 text-xs"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" 
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Back</span>
+      </button>
+    </section>
+
+    <!-- Tutor Details Section -->
+    <section class="tutor-section bg-white rounded-2xl shadow-lg flex flex-col lg:flex-row space-y-6 lg:space-y-0 lg:space-x-8 border-l-4 border-yellow-400">
+      
+      <!-- Tutor Image and Basic Info -->
+      <div class="lg:w-1/3 flex flex-col items-center text-center space-y-3">
+        <img src="Assets/tutor.png" alt="Tutor image" class="rounded-xl shadow-md object-cover">
+        <h2 class="font-bold">Michelle Audrey</h2>
+        <p class="text-gray-500">Binusian 2025</p>
+        <p class="text-gray-500">GPA: 4.0</p>
+        <a href="payment.html" class="bg-yellow-500 text-white font-bold py-1.5 px-4 rounded-full shadow-md hover:bg-yellow-600 transition duration-300 text-xs">Book Session</a>
+      </div>
+
+      <!-- Tutor About & Reviews -->
+      <div class="lg:w-2/3 space-y-4">
+        <!-- About Me -->
+        <div>
+          <h3 class="font-bold mb-1">About Me</h3>
+          <p class="text-gray-700 text-justify leading-relaxed">
+            Saya Michelle, Binusian 2025 dari jurusan Computer Science yang percaya diri dalam mata kuliah: Calculus dan Data Structures. IPK akumulatif saya selama menjalani perkuliahan di Binus University adalah 4.0.
+          </p>
+          <p class="mt-2 text-gray-700 text-justify leading-relaxed">
+            Dalam proses mengajar, saya dapat menjelaskan materi dengan cara yang mudah dipahami sehingga kamu dapat mengerti materi yang belum dimengerti secara mudah. Saya selalu siap untuk menjawab pertanyaan - pertanyaan seputar materi tersebut.
+          </p>
+        </div>
+
+        <!-- Reviews -->
+        <div>
+          <h3 class="font-bold mb-2">Reviews</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="review bg-gray-100 p-3 rounded-xl shadow-sm">
+              <p class="italic">
+                "Cara mengajar kak Michelle sangat praktis, auto ngerti dalam waktu singkat. Thank you kak Michelle!"
+              </p>
+              <p class="mt-1 text-gray-500 text-right text-[0.7rem]">Hanni New Jeans <span class="text-yellow-500">★5</span></p>
+            </div>
+            <div class="review bg-gray-100 p-3 rounded-xl shadow-sm">
+              <p class="italic">
+                "Gila, dari gangerti langsung JENIUS! Berkat ajaran kak Michelle yang gaperlu diraguin lagi, bakal langganan deh"
+              </p>
+              <p class="mt-1 text-gray-500 text-right text-[0.7rem]">Ningning Saspo <span class="text-yellow-500">★5</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Dynamic username based on login
+    const loggedInUser = localStorage.getItem('username') || 'User';
+    document.getElementById('username').textContent = loggedInUser;
+  </script>
+
+</body>
+</html>

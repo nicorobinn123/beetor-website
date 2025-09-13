@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Beetor - Review</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F5F5F5;
+    }
+    .star {
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .star:hover {
+      transform: scale(1.1);
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white py-3 px-4 md:px-8 flex justify-between items-center shadow-md text-sm">
+    <a href="mainPage.html" class="text-xl font-bold text-gray-800 flex items-center space-x-2">
+      <img src="https://placehold.co/32x32/FFD700/000000?text=B" alt="Beetor Logo" class="rounded-full">
+      <span>BeeTor</span>
+    </a>
+    <nav class="hidden md:flex space-x-6 text-sm">
+      <a href="mainPage.html" class="text-gray-600 hover:text-yellow-600 transition-colors">Home</a>
+      <a href="aboutLogged.html" class="text-gray-600 hover:text-yellow-600 transition-colors">About</a>
+      <a href="profile.html" class="text-gray-600 hover:text-yellow-600 transition-colors">Profile</a>
+    </nav>
+    
+    <!-- Profile Section -->
+    <div class="flex items-center space-x-1">
+      <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 
+                 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+      </svg>
+      <span class="font-medium text-gray-800">Hey, <span id="username">User</span></span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mt-8 space-y-8 p-8 bg-white rounded-2xl shadow-lg max-w-5xl mx-auto">
+    <h2 class="text-2xl font-bold">You finished your tutoring session with Michelle Audrey</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <!-- Left Column: Tutor Info -->
+      <div class="w-full rounded-2xl shadow-lg flex flex-col justify-center items-center p-8 border-2 border-yellow-400">
+        <img src="Assets/tutor.png" alt="Tutor Avatar" class="rounded-lg mb-4">
+        <h5 class="font-semibold text-lg">Michelle Audrey</h5>
+        <p class="text-sm text-gray-600">Binusian 2025</p>
+        <p class="text-sm text-gray-600">GPA 4</p>
+      </div>
+
+      <!-- Right Column: Review Form -->
+      <div class="p-8 rounded-2xl shadow-lg space-y-4 border-2 border-gray-200">
+        <h4 class="font-bold text-lg">Leave your review</h4>
+        <textarea id="reviewText" placeholder="write down comments here..." 
+                  class="w-full h-32 p-4 rounded-lg border border-gray-300 
+                         focus:outline-none focus:ring-2 focus:ring-yellow-500"></textarea>
+
+        <!-- Tag Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button class="tag-btn bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full border border-gray-300">great teaching skill !</button>
+          <button class="tag-btn bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full border border-gray-300">kind and humble !</button>
+          <button class="tag-btn bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full border border-gray-300">well explained !</button>
+        </div>
+
+        <div class="flex justify-between items-center mt-4">
+          <!-- Star Rating -->
+          <div id="stars" class="flex space-x-2">
+            <svg class="star w-8 h-8 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l2.074 
+                       6.368a1 1 0 00.95.691h6.756a1 1 0 
+                       01.753 1.65l-5.459 3.966a1 1 0 
+                       00-.363 1.118l2.074 6.368c.3.921-.755 
+                       1.688-1.54 1.118l-5.459-3.966a1 1 0 
+                       00-1.176 0l-5.459 3.966c-.785.57-1.84-.197-1.54-1.118l2.074-6.368a1 
+                       1 0 00-.363-1.118L2.924 11.636a1 1 
+                       0 01.753-1.65h6.756a1 1 0 
+                       00.95-.691l2.074-6.368z"/>
+            </svg>
+            <svg class="star w-8 h-8 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l2.074 
+                       6.368a1 1 0 00.95.691h6.756a1 1 0 
+                       01.753 1.65l-5.459 3.966a1 1 0 
+                       00-.363 1.118l2.074 6.368c.3.921-.755 
+                       1.688-1.54 1.118l-5.459-3.966a1 1 0 
+                       00-1.176 0l-5.459 3.966c-.785.57-1.84-.197-1.54-1.118l2.074-6.368a1 
+                       1 0 00-.363-1.118L2.924 11.636a1 1 
+                       0 01.753-1.65h6.756a1 1 0 
+                       00.95-.691l2.074-6.368z"/>
+            </svg>
+            <svg class="star w-8 h-8 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l2.074 
+                       6.368a1 1 0 00.95.691h6.756a1 1 0 
+                       01.753 1.65l-5.459 3.966a1 1 0 
+                       00-.363 1.118l2.074 6.368c.3.921-.755 
+                       1.688-1.54 1.118l-5.459-3.966a1 1 0 
+                       00-1.176 0l-5.459 3.966c-.785.57-1.84-.197-1.54-1.118l2.074-6.368a1 
+                       1 0 00-.363-1.118L2.924 11.636a1 1 
+                       0 01.753-1.65h6.756a1 1 0 
+                       00.95-.691l2.074-6.368z"/>
+            </svg>
+            <svg class="star w-8 h-8 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l2.074 
+                       6.368a1 1 0 00.95.691h6.756a1 1 0 
+                       01.753 1.65l-5.459 3.966a1 1 0 
+                       00-.363 1.118l2.074 6.368c.3.921-.755 
+                       1.688-1.54 1.118l-5.459-3.966a1 1 0 
+                       00-1.176 0l-5.459 3.966c-.785.57-1.84-.197-1.54-1.118l2.074-6.368a1 
+                       1 0 00-.363-1.118L2.924 11.636a1 1 
+                       0 01.753-1.65h6.756a1 1 0 
+                       00.95-.691l2.074-6.368z"/>
+            </svg>
+            <svg class="star w-8 h-8 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l2.074 
+                       6.368a1 1 0 00.95.691h6.756a1 1 0 
+                       01.753 1.65l-5.459 3.966a1 1 0 
+                       00-.363 1.118l2.074 6.368c.3.921-.755 
+                       1.688-1.54 1.118l-5.459-3.966a1 1 0 
+                       00-1.176 0l-5.459 3.966c-.785.57-1.84-.197-1.54-1.118l2.074-6.368a1 
+                       1 0 00-.363-1.118L2.924 11.636a1 1 
+                       0 01.753-1.65h6.756a1 1 0 
+                       00.95-.691l2.074-6.368z"/>
+            </svg>
+          </div>
+
+          <button id="submitBtn" 
+            class="bg-yellow-500 text-white font-bold py-2 px-6 rounded-full shadow-md hover:bg-yellow-600 transition duration-300">
+            Submit
+          </button>
+        </div>
+
+        <!-- Success Message -->
+        <p id="successMsg" class="hidden text-green-600 font-semibold mt-4">✅ Review Submitted! Thank You</p>
+      </div>
+    </div>
+  </main>
+
+<script>
+  // Username
+  const loggedInUser = localStorage.getItem("username") || "User";
+  document.getElementById("username").textContent = loggedInUser;
+
+  // Tag Buttons Append to Textarea
+  document.querySelectorAll(".tag-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const textarea = document.getElementById("reviewText");
+      textarea.value += (textarea.value ? " " : "") + btn.textContent;
+    });
+  });
+
+  // Star Rating
+  const stars = document.querySelectorAll("#stars .star");
+  stars.forEach((star, index) => {
+    star.addEventListener("click", () => {
+      stars.forEach((s, i) => {
+        s.classList.remove("text-yellow-400");
+        s.classList.add("text-gray-300");
+        if (i <= index) {
+          s.classList.remove("text-gray-300");
+          s.classList.add("text-yellow-400");
+        }
+      });
+    });
+  });
+
+  // Submit Review
+  document.getElementById("submitBtn").addEventListener("click", () => {
+    const msg = document.getElementById("successMsg");
+    msg.classList.remove("hidden");
+
+    // Redirect to mainPage after 2 seconds
+    setTimeout(() => {
+      window.location.href = "mainPage.html";
+    }, 2000);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beetor - Payment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F5F5F5;
+      font-size: 0.8rem; /* smaller base font size */
+    }
+    main {
+      max-width: 700px; /* shrink width */
+    }
+    .payment-option {
+      font-size: 0.8rem;
+      padding: 0.5rem 0.75rem;
+    }
+    .payment-option input {
+      transform: scale(0.9);
+    }
+    .payment-detail p {
+      font-size: 0.8rem;
+    }
+    .payment-detail .font-bold {
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white py-3 px-4 md:px-8 flex justify-between items-center shadow-md text-sm">
+    <a href="index-logged.html" class="text-xl font-bold text-gray-800 flex items-center space-x-2">
+      <img src="https://placehold.co/32x32/FFD700/000000?text=B" alt="Beetor Logo" class="rounded-full">
+      <span>BeeTor</span>
+    </a>
+    <nav class="hidden md:flex space-x-6 text-sm">
+      <a href="mainPage.html" class="text-gray-600 hover:text-yellow-600 transition-colors">Home</a>
+      <a href="aboutLogged.html" class="text-gray-600 hover:text-yellow-600 transition-colors">About</a>
+      <a href="#" class="text-gray-600 hover:text-yellow-600 transition-colors">Profile</a>
+    </nav>
+    <div class="flex items-center space-x-1">
+      <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+      </svg>
+      <span class="font-medium text-gray-800">Hey, <span id="username">User</span></span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="container mx-auto px-3 py-4 space-y-4 text-xs">
+
+    <!-- Back Button -->
+    <section>
+      <button 
+        onclick="window.history.back()" 
+        class="flex items-center space-x-2 bg-yellow-500 text-white font-semibold py-1.5 px-4 rounded-full shadow-md hover:bg-yellow-600 transition duration-300 text-xs"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" 
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M15 19l-7-7 7-7" />
+        </svg>
+        <span>Back</span>
+      </button>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="space-y-3">
+      <div class="bg-white p-3 rounded-xl shadow-md border-l-4 border-yellow-400">
+        <h3 class="text-sm font-bold text-gray-800">Payment</h3>
+        <p class="text-[0.65rem] text-gray-500">Booking ID 749236493268</p>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl shadow-lg flex flex-col lg:flex-row space-y-6 lg:space-y-0 lg:space-x-6 border-l-4 border-yellow-400">
+        
+        <!-- Payment Methods -->
+        <div class="w-full lg:w-1/2 space-y-2">
+          <h4 class="font-bold text-sm">Choose Payment Method</h4>
+          <div class="space-y-1" id="payment-options">
+            <div class="payment-option flex items-center space-x-2 border border-gray-300 rounded-lg cursor-pointer">
+              <input type="radio" id="dana" name="payment_method" value="Dana" class="form-radio text-yellow-500">
+              <label for="dana" class="flex-grow">Dana</label>
+            </div>
+            <div class="payment-option flex items-center space-x-2 border border-gray-300 rounded-lg cursor-pointer">
+              <input type="radio" id="gopay" name="payment_method" value="Gopay" class="form-radio text-yellow-500">
+              <label for="gopay" class="flex-grow">Gopay</label>
+            </div>
+            <div class="payment-option flex items-center space-x-2 border border-gray-300 rounded-lg cursor-pointer">
+              <input type="radio" id="ovo" name="payment_method" value="Ovo" class="form-radio text-yellow-500">
+              <label for="ovo" class="flex-grow">Ovo</label>
+            </div>
+            <div class="payment-option flex items-center space-x-2 border border-gray-300 rounded-lg cursor-pointer">
+              <input type="radio" id="shopee_pay" name="payment_method" value="Shopee Pay" class="form-radio text-yellow-500">
+              <label for="shopee_pay" class="flex-grow">Shopee Pay</label>
+            </div>
+            <div class="payment-option flex items-center space-x-2 border border-gray-300 rounded-lg cursor-pointer">
+              <input type="radio" id="bca_va" name="payment_method" value="BCA Virtual Account" class="form-radio text-yellow-500">
+              <label for="bca_va" class="flex-grow">BCA Virtual Account</label>
+            </div>
+            <div class="payment-option flex items-center space-x-2 border border-gray-300 rounded-lg cursor-pointer">
+              <input type="radio" id="mandiri_va" name="payment_method" value="Mandiri Virtual Account" class="form-radio text-yellow-500">
+              <label for="mandiri_va" class="flex-grow">Mandiri Virtual Account</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Details -->
+        <div class="w-full lg:w-1/2 space-y-2 payment-detail">
+          <h4 class="font-bold text-sm">Payment Detail</h4>
+          <div class="space-y-1">
+            <div class="flex justify-between items-center">
+              <p>1x Tutoring Session w/ Michelle</p>
+              <p>80.000</p>
+            </div>
+            <div class="flex justify-between items-center">
+              <p>Admin Fee</p>
+              <p>2.500</p>
+            </div>
+            <div class="flex justify-between items-center font-bold border-t border-gray-300 pt-1">
+              <p>Total</p>
+              <p>82.500</p>
+            </div>
+            <div class="flex justify-between items-center">
+              <p>Payment Method</p>
+              <p id="selected-method">-</p>
+            </div>
+          </div>
+          <button 
+            onclick="savePaymentMethod()" 
+            class="bg-yellow-500 text-white font-bold py-2 px-4 rounded-full w-full shadow-md hover:bg-yellow-600 transition duration-300 text-xs">CONFIRM PAYMENT
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const radios = document.querySelectorAll('input[name="payment_method"]');
+    const selectedMethod = document.getElementById('selected-method');
+    const paymentOptions = document.querySelectorAll('.payment-option');
+
+    function updateSelection() {
+      paymentOptions.forEach(option => {
+        const input = option.querySelector('input');
+        if (input.checked) {
+          option.classList.add('active');
+          selectedMethod.textContent = input.value;
+        } else {
+          option.classList.remove('active');
+        }
+      });
+    }
+
+    radios.forEach(radio => {
+      radio.addEventListener('change', updateSelection);
+    });
+
+    // Initial: no default selected
+    selectedMethod.textContent = "-";
+  </script>
+
+  <script>
+    function savePaymentMethod() {
+      const chosen = selectedMethod.textContent;
+      if (chosen === "-" || chosen === "") {
+        alert("Please select a payment method first!");
+        return;
+      }
+      localStorage.setItem("paymentMethod", chosen);
+      window.location.href = "confirmation.html";
+    }
+  </script>
+
+  <script>
+    const loggedInUser = localStorage.getItem('username') || 'User';
+    document.getElementById('username').textContent = loggedInUser;
+  </script>
+
+</body>
+</html>

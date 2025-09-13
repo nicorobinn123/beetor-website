@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beetor - Payment Confirmation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5F5F5;
+        }
+    </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+    <!-- Header (unchanged) -->
+    <header class="bg-white py-3 px-4 md:px-8 flex justify-between items-center shadow-md text-sm">
+        <a href="index-logged.html" class="text-xl font-bold text-gray-800 flex items-center space-x-2">
+            <img src="https://placehold.co/32x32/FFD700/000000?text=B" alt="Beetor Logo" class="rounded-full">
+            <span>BeeTor</span>
+        </a>
+        <nav class="hidden md:flex space-x-6 text-sm">
+            <a href="mainPage.html" class="text-gray-600 hover:text-yellow-600 transition-colors">Home</a>
+            <a href="aboutLogged.html" class="text-gray-600 hover:text-yellow-600 transition-colors">About</a>
+            <a href="#" class="text-gray-600 hover:text-yellow-600 transition-colors">Profile</a>
+        </nav>
+        <div class="flex items-center space-x-1">
+            <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span class="font-medium text-gray-800">Hey, <span id="username">User</span></span>
+        </div>
+    </header>
+
+    <!-- Main Content (smaller) -->
+    <main class="container mx-auto px-4 py-6 space-y-6 text-sm">
+
+        <!-- Back Button -->
+        <section>
+            <button 
+                onclick="window.history.back()" 
+                class="flex items-center space-x-2 bg-yellow-500 text-white font-semibold py-1.5 px-4 rounded-full shadow-md hover:bg-yellow-600 transition duration-300 text-xs"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" 
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                        d="M15 19l-7-7 7-7" />
+                </svg>
+                <span>Back</span>
+            </button>
+        </section>
+
+        <!-- Payment Section -->
+        <section class="space-y-4">
+            <div class="bg-white p-4 rounded-xl shadow-md border-l-4 border-yellow-400">
+                <h3 class="text-base font-bold text-gray-800">Payment</h3>
+                <p class="text-xs text-gray-500">Booking ID 749236493268</p>
+            </div>
+
+            <div class="bg-[#92C471] p-5 rounded-xl shadow-lg w-full max-w-md mx-auto space-y-3">
+                <h4 class="font-bold text-base text-white text-center">Payment Detail</h4>
+                <div class="space-y-1 text-white text-xs">
+                    <div class="flex justify-between items-center">
+                        <p>1x Tutoring Session w/ Michelle</p>
+                        <p>80.000</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p>Admin Fee</p>
+                        <p>2.500</p>
+                    </div>
+                    <div class="flex justify-between items-center font-bold text-sm border-t border-gray-200 pt-2">
+                        <p>Total</p>
+                        <p>82.500</p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p>Payment Method</p>
+                        <p id="confirmed-method" class="font-bold text-yellow-300"></p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-2 mt-4">
+                    <button class="flex-1 flex justify-center items-center bg-white text-[#92C471] font-bold py-2 px-4 rounded-full shadow-md hover:bg-gray-100 transition duration-300 text-xs">
+                        PAYMENT CONFIRMED 
+                        <svg class="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                    </button>
+                    <a href="profile.html" 
+   class="flex-1 bg-yellow-500 text-white font-bold py-2 px-4 rounded-full shadow-md hover:bg-yellow-600 transition duration-300 text-xs text-center">
+    CHECK YOUR SCHEDULE
+</a>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Show chosen payment method
+        const confirmedMethod = localStorage.getItem("paymentMethod") || "Not Selected";
+        document.getElementById("confirmed-method").textContent = confirmedMethod;
+
+        // Show logged in username
+        const loggedInUser = localStorage.getItem("username") || "User";
+        document.getElementById("username").textContent = loggedInUser;
+    </script> 
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beetor - Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F5F5F5;
+        }
+    </style>
+</head>
+<body class="text-gray-900 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white py-3 px-4 md:px-8 flex justify-between items-center shadow-md text-sm">
+        <a href="mainPage.html" class="text-xl font-bold text-gray-800 flex items-center space-x-2">
+            <img src="https://placehold.co/32x32/FFD700/000000?text=B" alt="Beetor Logo" class="rounded-full">
+            <span>BeeTor</span>
+        </a>
+        <nav class="hidden md:flex space-x-6 text-sm">
+            <a href="mainPage.html" class="text-gray-600 hover:text-yellow-600 transition-colors">Home</a>
+            <a href="aboutLogged.html" class="text-gray-600 hover:text-yellow-600 transition-colors">About</a>
+            <a href="#" class="text-gray-600 hover:text-yellow-600 transition-colors underline">Profile</a>
+        </nav>
+        
+        <!-- Profile Section -->
+        <div class="flex items-center space-x-1">
+            <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span class="font-medium text-gray-800">Hey, <span id="username">User</span></span>
+        </div>
+    </header>
+        
+    <!-- Main Content -->
+    <main class="mt-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start px-4">
+            
+            <!-- Left Column: Profile Details -->
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    <h2 class="text-2xl font-bold text-yellow-500" id="profile-name">User</h2>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center space-x-2">
+                        <p class="font-semibold w-24">Email</p>
+                        <input type="text" id="profile-email" class="flex-1 p-2 rounded-full border border-gray-300 bg-[#FCD34D] text-gray-900 focus:outline-none text-sm" readonly>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <p class="font-semibold w-24">Phone</p>
+                        <input type="text" id="profile-phone" class="flex-1 p-2 rounded-full border border-gray-300 bg-[#FCD34D] text-gray-900 focus:outline-none text-sm" readonly>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <p class="font-semibold w-24">Role</p>
+                        <input type="text" id="profile-role" class="flex-1 p-2 rounded-full border border-gray-300 bg-[#FCD34D] text-gray-900 focus:outline-none text-sm" readonly>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <p class="font-semibold w-24">Semester</p>
+                        <input type="text" id="profile-semester" class="flex-1 p-2 rounded-full border border-gray-300 bg-[#FCD34D] text-gray-900 focus:outline-none text-sm" readonly>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <a href="signUp.html" class="text-xs text-yellow-500 font-semibold">Sign Out</a>
+                </div>
+               
+                <div class="mt-6 space-y-2">
+                    <p class="italic text-sm text-gray-700">
+                        "Just because it’s hard doesn’t mean it’s impossible. You can do it, <span id="profile-name-quote">User</span>! 💪"
+                    </p>
+                    <p class="text-xs text-gray-500">-- BeeTor</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Classes -->
+            <div class="space-y-6 text-sm">
+                <!-- Ongoing Class Section -->
+                <div class="bg-[#92C471] p-4 rounded-xl shadow-lg space-y-2 text-white">
+                    <h4 class="font-bold text-base">Ongoing Class</h4>
+                    <div class="space-y-1">
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold">Mon</p>
+                            <p>Calculus</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p class="font-semibold">06</p>
+                            <p>09.00-12.00</p>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <p></p>
+                            <p>https://zoom.us</p>
+                        </div>
+<a href="ongoingClass.html" 
+   class="bg-white text-[#92C471] font-bold py-2 px-4 rounded-full w-full mt-2 shadow-md hover:bg-gray-100 transition duration-300 text-sm text-center block">
+   Attend Class
+</a>
+
+                    </div>
+                </div>
+
+                <!-- Upcoming Class Section -->
+                <div class="bg-white p-4 rounded-xl shadow-lg space-y-3">
+                    <h4 class="font-bold text-base text-gray-900">Upcoming Class</h4>
+                    <div class="space-y-3">
+                        <!-- Class 1 -->
+                        <div class="border-b border-gray-200 pb-3">
+                            <div class="flex justify-between items-center">
+                                <p class="font-semibold">Wed</p>
+                                <p>Calculus</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <p class="font-semibold">08</p>
+                                <p>09.00-12.00</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <p></p>
+                                <p>https://zoom.us</p>
+                            </div>
+                            <button class="bg-yellow-500 text-white font-bold py-2 px-4 rounded-full w-full mt-2 shadow-md hover:bg-yellow-600 transition duration-300 text-sm">
+                                Online Class
+                            </button>
+                        </div>
+                        <!-- Class 2 -->
+                        <div>
+                            <div class="flex justify-between items-center">
+                                <p class="font-semibold">Fri</p>
+                                <p>Data Structure</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <p class="font-semibold">10</p>
+                                <p>13.00-15.00</p>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <p></p>
+                                <p>TBA</p>
+                            </div>
+                            <button class="bg-yellow-500 text-white font-bold py-2 px-4 rounded-full w-full mt-2 shadow-md hover:bg-yellow-600 transition duration-300 text-sm">
+                                Online Class
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+<script>
+    // Load user data from localStorage
+    const username = localStorage.getItem('username') || 'User';
+    const email = localStorage.getItem('email') || 'user@example.com';
+    const phone = localStorage.getItem('phone') || '-';
+    const role = localStorage.getItem('role') || '-';
+    const semester = localStorage.getItem('semester') || '-';
+
+    // Display on page
+    document.getElementById('username').textContent = username;
+    document.getElementById('profile-name').textContent = username;
+    document.getElementById('profile-name-quote').textContent = username;
+    document.getElementById('profile-email').value = email;
+    document.getElementById('profile-phone').value = phone;
+    document.getElementById('profile-role').value = role;
+    document.getElementById('profile-semester').value = semester;
+</script>
+
+</body>
+</html>
